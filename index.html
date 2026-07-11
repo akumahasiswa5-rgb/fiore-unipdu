@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portofolio Pribadi</title>
+  
+  <!-- Google Fonts & Lucide Icons untuk tampilan modern -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    /* --- CSS RESET & VARIABLES --- */
+    :root {
+      --bg-color: #fafafa;
+      --text-main: #171717;
+      --text-muted: #737373;
+      --accent: #0d9488; /* Hijau Tosca / Emerald */
+      --accent-light: #ccfbf1;
+      --card-bg: #ffffff;
+      --border: #e5e5e5;
+      --max-width: 900px;
+      --font: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font);
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      line-height: 1.6;
+      padding: 0 1.5rem;
+    }
+
+    /* --- LAYOUT CONTAINER --- */
+    .container {
+      max-width: var(--max-width);
+      margin: 0 auto;
+    }
+
+    section {
+      padding: 5rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* Animation classes */
+    .fade-in-ready {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .fade-in-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* --- HERO SECTION --- */
+    .hero {
+      min-height: 85vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 1.5rem;
+    }
+
+    .hero-avatar {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      background-color: var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      margin-bottom: 0.5rem;
+      overflow: hidden;
+    }
+
+    .hero-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .hero h1 {
+      font-size: 3rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+    }
+
+    .hero p {
+      font-size: 1.25rem;
+      color: var(--text-muted);
+      max-width: 600px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background-color: var(--text-main);
+      color: #fff;
+      padding: 0.75rem 1.5rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 500;
+      transition: all 0.2s ease;
+      border: 1px solid var(--text-main);
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      background-color: transparent;
+      color: var(--text-main);
+    }
+
+    /* --- SECTION UNIVERSAL STYLE --- */
+    .section-title {
+      font-size: 1.5rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin-bottom: 2rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    /* --- ABOUT SECTION --- */
+    .about-text {
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      max-width: 750px;
+    }
+
+    /* --- SKILLS SECTION --- */
+    .skills-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .skill-chip {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border);
+      padding: 0.5rem 1rem;
+      border-radius: 20px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-main);
+      transition: all 0.2s ease;
+    }
+
+    .skill-chip:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* --- PROJECTS SECTION --- */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .project-card {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+    }
+
+    .project-title {
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    .project-desc {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 1.5rem;
+      flex-grow: 1;
+    }
+
+    .project-links {
+      display: flex;
+      gap: 1rem;
+    }
+
+    .project-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      font-size: 0.85rem;
+      color: var(--text-main);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .project-link:hover {
+      color: var(--accent);
+    }
+
+    /* --- CONTACT SECTION --- */
+    .contact-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .contact-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background-color: var(--card-bg);
+      border: 1px solid var(--border);
+      padding: 0.75rem 1.25rem;
+      border-radius: 8px;
+      text-decoration: none;
+      color: var(--text-main);
+      font-weight: 500;
+      transition: all 0.2s ease;
+    }
+
+    .contact-item:hover {
+      background-color: var(--accent-light);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* --- FOOTER --- */
+    footer {
+      padding: 2.5rem 0;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    /* --- RESPONSIVE RESPONSES --- */
+    @media (max-width: 640px) {
+      .hero h1 {
+        font-size: 2.25rem;
+      }
+      section {
+        padding: 3.5rem 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- Hero Section -->
+    <section class="hero fade-in-ready" id="hero">
+      <div class="hero-avatar" id="avatar-container">
+        <!-- Diisi oleh JS -->
+      </div>
+      <h1 id="hero-name">Loading Name...</h1>
+      <p id="hero-status">Loading Status...</p>
+      <a href="#contact" class="btn">
+        Hubungi Saya <i data-lucide="arrow-right" size="18"></i>
+      </a>
+    </section>
+
+    <!-- Tentang Saya -->
+    <section class="fade-in-ready" id="about-section">
+      <h2 class="section-title"><i data-lucide="user" size="20"></i> Tentang Saya</h2>
+      <p class="about-text" id="about-text">Loading...</p>
+    </section>
+
+    <!-- Skill / Keahlian -->
+    <section class="fade-in-ready" id="skills-section">
+      <h2 class="section-title"><i data-lucide="code-2" size="20"></i> Keahlian</h2>
+      <div class="skills-grid" id="skills-grid">
+        <!-- Chips diisi oleh JS -->
+      </div>
+    </section>
+
+    <!-- Proyek -->
+    <section class="fade-in-ready" id="projects-section">
+      <h2 class="section-title"><i data-lucide="folder-git-2" size="20"></i> Proyek Singkat</h2>
+      <div class="projects-grid" id="projects-grid">
+        <!-- Kartu Proyek diisi oleh JS -->
+      </div>
+    </section>
+
+    <!-- Kontak -->
+    <section class="fade-in-ready" id="contact">
+      <h2 class="section-title"><i data-lucide="mail" size="20"></i> Hubungi Saya</h2>
+      <div class="contact-wrapper">
+        <p class="about-text">Saya selalu terbuka untuk kolaborasi, diskusi project, atau sekadar bertukar pikiran. Let's connect!</p>
+        <div class="contact-links" id="contact-links">
+          <!-- Link diisi oleh JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <p id="footer-text">&copy; 2026. Built with Vanilla HTML/CSS/JS.</p>
+    </footer>
+  </div>
+
+  <script>
+    /* ==========================================
+       DATA CONFIGURATION (Ubah Data Kamu di Sini)
+       ========================================== */
+    const PORTFOLIO_DATA = {
+      name: "Fiore Unipdu",
+      status: "Mahasiswa Fakultas Sains dan Teknologi - Universitas Pesantren Tinggi Darul 'Ulum",
+      avatarUrl: "", // Kosongkan jika ingin pakai icon default, atau isi url gambar/foto kamu
+      about: "Saya adalah mahasiswa baru yang memiliki ketertarikan mendalam di dunia web development dan tech ecosystem. Saat ini fokus mempelajari dasar-dasar rekayasa perangkat lunak serta aktif mengeksplorasi ekosistem cloud tools dan database seperti Firebase untuk membangun aplikasi web yang interaktif.",
+      
+      skills: ["HTML5", "CSS3", "JavaScript (ES6)", "Firebase Auth & Firestore", "Git & GitHub", "Responsive Design"],
+      
+      projects: [
+        {
+          title: "Absensi Mahasiswa berbasis Web",
+          desc: "Aplikasi pencatatan kehadiran mandiri mahasiswa menggunakan lokasi real-time terintegrasi dengan backend Firebase.",
+          demoLink: "https://example.com", 
+          githubLink: "https://github.com"
+        },
+        {
+          title: "Simple Task Manager",
+          desc: "Aplikasi to-do list minimalis dengan fitur prioritas tugas, manipulasi DOM murni, dan penyimpanan lokal (LocalStorage).",
+          demoLink: "https://example.com",
+          githubLink: "https://github.com"
+        }
+      ],
+      
+      contacts: {
+        email: "fiore@example.com",
+        github: "https://github.com",
+        linkedin: "https://linkedin.com",
+        instagram: "https://instagram.com"
+      }
+    };
+
+    /* ==========================================
+       DYNAMICS INJECTION SYSTEM (Vanilla JS)
+       ========================================== */
+    document.addEventListener("DOMContentLoaded", () => {
+      
+      // 1. Set Hero
+      document.title = `${PORTFOLIO_DATA.name} | Portofolio`;
+      document.getElementById("hero-name").innerText = PORTFOLIO_DATA.name;
+      document.getElementById("hero-status").innerText = PORTFOLIO_DATA.status;
+      
+      const avatarContainer = document.getElementById("avatar-container");
+      if(PORTFOLIO_DATA.avatarUrl) {
+        avatarContainer.innerHTML = `<img src="${PORTFOLIO_DATA.avatarUrl}" alt="${PORTFOLIO_DATA.name}">`;
+      } else {
+        avatarContainer.innerHTML = `<i data-lucide="user-circle-2" size="48"></i>`;
+      }
+
+      // 2. Set Tentang Saya
+      document.getElementById("about-text").innerText = PORTFOLIO_DATA.about;
+
+      // 3. Set Skill Chips
+      const skillsGrid = document.getElementById("skills-grid");
+      skillsGrid.innerHTML = PORTFOLIO_DATA.skills.map(skill => 
+        `<span class="skill-chip">${skill}</span>`
+      ).join('');
+
+      // 4. Set Kartu Proyek
+      const projectsGrid = document.getElementById("projects-grid");
+      projectsGrid.innerHTML = PORTFOLIO_DATA.projects.map(proj => `
+        <div class="project-card">
+          <div>
+            <h3 class="project-title">${proj.title}</h3>
+            <p class="project-desc">${proj.desc}</p>
+          </div>
+          <div class="project-links">
+            <a href="${proj.demoLink}" target="_blank" class="project-link"><i data-lucide="external-link" size="14"></i> Demo</a>
+            <a href="${proj.githubLink}" target="_blank" class="project-link"><i data-lucide="github" size="14"></i> Code</a>
+          </div>
+        </div>
+      `).join('');
+
+      // 5. Set Link Kontak
+      const contactLinks = document.getElementById("contact-links");
+      let contactHTML = '';
+      
+      if(PORTFOLIO_DATA.contacts.email) {
+        contactHTML += `<a href="mailto:${PORTFOLIO_DATA.contacts.email}" class="contact-item"><i data-lucide="mail" size="18"></i> Email</a>`;
+      }
+      if(PORTFOLIO_DATA.contacts.github) {
+        contactHTML += `<a href="${PORTFOLIO_DATA.contacts.github}" target="_blank" class="contact-item"><i data-lucide="github" size="18"></i> GitHub</a>`;
+      }
+      if(PORTFOLIO_DATA.contacts.linkedin) {
+        contactHTML += `<a href="${PORTFOLIO_DATA.contacts.linkedin}" target="_blank" class="contact-item"><i data-lucide="linkedin" size="18"></i> LinkedIn</a>`;
+      }
+      if(PORTFOLIO_DATA.contacts.instagram) {
+        contactHTML += `<a href="${PORTFOLIO_DATA.contacts.instagram}" target="_blank" class="contact-item"><i data-lucide="instagram" size="18"></i> Instagram</a>`;
+      }
+      contactLinks.innerHTML = contactHTML;
+
+      // 6. Set Footer Dynamic Year
+      document.getElementById("footer-text").innerHTML = `&copy; ${new Date().getFullYear()} ${PORTFOLIO_DATA.name}. All rights reserved.`;
+
+      // Inisialisasi icon Lucide setelah DOM disuntikkan data
+      lucide.createIcons();
+
+      // ==========================================
+      // SCROLL ANIMATION SYSTEM (Intersection Observer)
+      // ==========================================
+      const animatedElements = document.querySelectorAll('.fade-in-ready');
+      
+      const observerOptions = {
+        root: null,
+        threshold: 0.1,
+        rootMargin: "0px 0px -50px 0px"
+      };
+
+      const observer = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if(entry.isIntersecting) {
+            entry.target.classList.add('fade-in-visible');
+            observer.unobserve(entry.target); // Animasi dipicu sekali saja
+          }
+        });
+      }, observerOptions);
+
+      animatedElements.forEach(el => observer.observe(el));
+    });
+  </script>
+</body>
+</html>
